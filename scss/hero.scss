@@ -1,0 +1,199 @@
+@use './function' as fn;
+.hero{
+    &__flex{
+        display: flex;
+        align-items: center;
+        gap: 30px;
+    }
+    &__text{
+        max-width: 786px;
+        width: 100%;
+        }
+        &__image{
+            filter: drop-shadow(-7px -5px 105px #fffffb);
+            max-width: 600px;
+            width: 100%;
+            animation: bounceCustom 2s infinite ease-in-out;
+        }
+        @keyframes bounceCustom {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            25% {
+                transform: translateY(-5px);
+            }
+            75% {
+                transform: translateY(5px);
+            }
+        }
+        &__pretitle{
+            font-size: fn.remConvert(24);
+            color: #1B70F1;
+            font-family: 'SourceSans3-Bold';
+            font-weight: bold;
+            margin-left: 60px;
+            &::before{
+                content: "";
+                display: block;
+                width: 40px;
+                height: 1px;
+                background: #1B70F1;
+                position: relative;
+                left: -50px;
+                top: 20px;
+            }
+        }
+        &__title{
+            font-family: 'SourceSans3-Bold';
+            font-weight: bold;
+            font-size: fn.remConvert(80);
+            color: #fff;
+            &::after {
+               content: "";
+               display: block;
+               max-width: 500px;
+               height: 2px;
+               background-image: url('../img/line.svg');
+               margin-left: 20%;
+            }
+                
+        }
+        &__subtitle{
+            font-family: 'SourceSans3-Light';
+            font-weight: light;
+            font-size: fn.remConvert(20);
+            color: #ADB3BF;
+            margin-top: 30px;
+        }
+        &__button{
+            margin-top: 80px;
+            color: #fff;
+            display: flex;
+            gap:30px;
+            max-width: 430px;
+            
+            button{
+                font-family: 'SourceSans3-Regular';
+                font-weight: normal;
+                font-size: fn.remConvert(20);
+                border-radius: 4px;
+            }
+            .start{
+                padding: 12px 41px 12px 45px;
+                background-color: #1B70F1;
+            }
+            .begin{
+                padding: 12px 30px;
+                border: 1px solid #fff;
+            }
+        }
+}
+.cryptocurr{
+        &__list{
+            display: grid;
+            grid-template-columns:repeat(6,1fr );
+        }
+        &__item{
+            font-family: 'SourceSans3-Light';
+            
+            .curr-dinam{
+                display: flex;
+                gap: 50px;
+                .crypt{
+                    font-size: fn.remConvert(16);
+                    color: #ADB3BF;
+                    font-weight: normal;
+                }
+                .dinam{
+                    font-size: fn.remConvert(14);
+                    color: #06B470;
+                    position: relative;
+                    font-weight: bold;
+                    width: 60px;
+                    &::after{
+                        content: "";
+                        display: block;
+                        width: 30px;
+                        height: 30px;
+                        position: absolute;
+                        right: 55px;
+                        top: 2px;
+                        background-image: url('../img/arrow-green.svg');
+                        background-repeat: no-repeat;
+                    }
+                }
+            }
+            .curr-price{
+               font-family: 'SourceSans3-Bold';
+                font-weight: bold;
+                font-size: fn.remConvert(20);
+                color: #fff;
+            }
+            
+            &::before{
+                content: "";
+                display: block;
+                width: 2px;
+                height: 50px;
+                background: #7f7f7f;
+                position: relative;
+                left: 175px;
+                top: 50px;
+            }
+        }
+}
+
+@media(max-width:1200px){
+        .hero__title{
+            font-size: fn.remConvert(50);    
+        }
+        .cryptocurr__list{
+            grid-template-columns:repeat(4,1fr );
+        }
+    }
+@media (max-width:1000px) {
+        .cryptocurr__list{
+            display: none;                
+        }
+        .hero{
+            &__flex{
+                flex-direction: column-reverse;
+            }
+            &__text{
+                text-align: center;
+                .hero__pretitle{
+                    max-width: 153px;
+                    width: 100%;
+                    margin: 0 auto;
+                    &::before{
+                        content: "";
+                        display: block;
+                        width: 20px;
+                        height: 1px;
+                        background: #1B70F1;
+                        position: relative;
+                        left: -30px;
+                        top: 20px;
+                    }
+                }
+            }
+            &__button{
+                margin: 30px auto;
+            }
+
+        }
+        
+}
+@media (max-width:560px) {
+        .hero__button{
+            flex-direction: column;
+        }
+        
+        .begin{
+            background: #fff;
+            color: #1B70F1;
+        }
+        .hero__title{
+            font-size: fn.remConvert(30);
+        }
+}

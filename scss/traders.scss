@@ -1,0 +1,77 @@
+@use './function' as fn;
+
+.traders{
+        &__top{
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            position: relative;
+            &::after{
+                content:"";
+                display: block;
+                width: 100%;
+                height: 2px;
+                background: linear-gradient(to right, rgb(153, 148, 148) 0%, rgba(153, 148, 148, 0) 100%);
+                position: absolute;
+                bottom: -10px;
+            }
+            margin-bottom: 100px;
+        }
+        .slide{
+            max-width: 645px;
+            background: #272A34;
+            border-radius:10px;
+            padding:30px ;
+            &__top{
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+            }
+            &__name-title{
+                font-size: fn.remConvert(20);
+                font-family: 'SourceSans3-Bold';
+                font-weight: normal;
+                color: #fff;
+            }
+            &__name-subtitle{
+                font-family: 'SourceSans3-Regular';
+                font-weight: 400;
+                color:#BFC4CD;
+                font-size: fn.remConvert(14);
+                
+            }
+
+            &__comment{
+                font-family: 'SourceSans3-Regular';
+                font-weight: 400;
+                color: #fff;
+                font-size: fn.remConvert(24);
+                padding-top:30px;
+
+            }
+            &__user{
+                display: flex;
+                align-items: center;
+            }
+        }
+        .tradersSwipe{
+            height: 402px;
+        }
+
+        @media(max-width:1200px){
+            .traders{
+                &__top{
+                    flex-direction: column;
+                    text-align: center;
+                }
+            }
+            .slide{
+                max-width: inherit ;
+            }
+        }
+        @media (max-width:600px) {
+            .slide__comment{
+                font-size: fn.remConvert(15);
+            }
+        }
+    }

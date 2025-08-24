@@ -1,0 +1,136 @@
+@use './function' as fn;
+    
+    .header{
+        background-color: #1E1F25;
+        overflow: hidden;
+        &__container{
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            grid-template-areas: 
+            "logo list   button";
+            align-items: center;
+            font-family:'SourceSans3-Regular';
+            font-weight: normal;
+
+            height: 150px;
+            transition: 1s;
+            &.activeHeader{
+                height: 300px;
+                transition: 1s;
+            }
+        }
+        .logo{
+            position: relative;
+            grid-area: logo;
+            &::after{
+                content: "";
+                display: block;
+                width: 1px;
+                height: 46px;
+                background: #ADB3BF;
+                position: absolute;
+                left: 184px;
+                top: 0;
+            }
+        }
+        &__links{
+            grid-area: list;
+        }
+        &__list{
+            display: flex;
+            gap: 30px;
+            color: #ADB3BF;
+            transition: 1s;
+            font-size: fn.remConvert(18);
+
+            a{
+                color: #ADB3BF;
+            }
+        }
+        &__buttons{
+            display: flex;
+            gap: 20px;
+            color: #fff;
+            grid-area: button;
+            button{
+                padding: 14px 30px;
+                font-size: fn.remConvert(18);
+
+            }
+            .sign-up-btn{
+                background-color:#1B70F1;
+                border-radius: 4px;
+                font-size: fn.remConvert(20);
+            }
+        }
+        &__burger{
+            display: none;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 5px;
+            max-width: 100px;
+            height: 35px;
+            padding: 7px;
+            cursor: pointer;
+            transform:rotate(0deg);
+            transition: 1s;
+
+            &.activeBurger{
+                transform:rotate(-47deg);
+                transition: 1s;
+            }
+        }
+        &__burger-item{
+            width: 15px;
+            height: 15px;
+            border:2px solid white;
+            border-radius: 30px;
+        }
+    }
+    @media(max-width:942px){
+        .header{
+            &__burger{
+                display: grid;
+            }
+            &__links{
+                margin-top: 30px;
+            }
+            &__list{
+                display: block;
+                flex-direction: column;
+            }
+            &__container{
+                grid-template-areas: 
+                "logo . button"
+                "list . .",
+                ;
+                grid-template-columns: repeat(2,1fr);
+                grid-template-rows:2fr;
+                height: 133px;
+            }
+            .login-btn{
+                display: none;
+            }
+            .sign-up-btn{
+                background-color:transparent;
+                border-radius: 4px;
+                font-size: fn.remConvert(12);
+            }
+            .logo{
+                width: 90px;
+                &::after{
+                    display: none;
+                }
+            }
+            .header__item{
+                font-size: fn.remConvert(20);
+            }
+        }
+    }
+    @media (max-width:560px) {
+        .header__buttons{
+            gap: 1px;
+        }
+        .sign-up-btn{
+            font-size:fn.remConvert(15);
+        }
+    }

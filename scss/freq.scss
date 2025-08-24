@@ -1,0 +1,110 @@
+@use './function' as fn;
+
+.freq {
+    &__top {
+        text-align: center;
+    }
+    
+    &__list {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 30px;
+        margin-top: 100px;
+    }
+    
+    &__block {
+        position: relative;
+        background: transparent;
+        border: none;
+        color: #333;
+        font-family: sans-serif;
+        cursor: pointer;
+        
+        &::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border-radius: 4px;
+            padding: 2px;
+            background: linear-gradient(
+                to right,
+                #80808087 0%,
+                #808080 15%,
+                #807e7e 85%,
+                #b9b5b597 100%
+            );
+            -webkit-mask: 
+                linear-gradient(#fff 0 0) content-box, 
+                linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+        }
+        
+        &.active {
+            .freq__block-subtitle {
+                opacity: 1;
+                max-height: 500px; 
+                margin-top: 20px;
+                padding-bottom:20px;
+            }
+            
+            .freq__block-title h5::after {
+                transform: rotate(-30deg);
+            }
+        }
+    }
+    
+    &__block-title {
+        font-family: 'SourceSans3-Bold';
+        font-weight: normal;
+        font-size: fn.remConvert(24);
+        color: #fff;
+        
+        h5 {
+            display: flex;
+            justify-content: space-between;
+            padding: 20px;
+            margin: 0;
+            cursor: pointer;
+            
+            &::after {
+                content: "+";
+                transition: transform 0.3s ease;
+            }
+        }
+    }
+    
+    &__block-subtitle {
+        opacity: 0;
+        max-height: 0;
+        overflow: hidden;
+        font-family: 'SourceSans3-Regular';
+        font-weight: normal;
+        font-size: fn.remConvert(18);
+        color: #808A9A;
+        transition: opacity 0.3s ease, max-height 0.3s ease, margin 0.3s ease;
+        
+        p {
+            margin: 0;
+            padding: 0 20px;
+        }
+    }
+    @media(max-width:1000px){
+        .freq{
+            &__block-title{
+                font-size: fn.remConvert(15);
+            }
+        }
+    }
+    @media (max-width:700px) {
+        .freq{
+            &__list {
+            
+            grid-template-columns: 1fr;
+            }
+        }
+    }
+}

@@ -1,0 +1,133 @@
+@use './function' as fn;
+
+.footer{
+        &__top{
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            a{
+                color: #fff;
+                font-family:'SourceSans3-Regular';
+                font-weight: normal;
+            }
+            position: relative;
+            &::after{
+                content: "";
+                position: absolute;
+                display: block;
+                width: 100%;
+                height: 2px;
+                background: linear-gradient(to right, rgb(153, 148, 148) 0%, rgba(153, 148, 148, 0) 100%);
+                margin-top: 100px;
+            }
+        }
+        &__links{
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 30px;
+        }
+        &__center{
+            margin-top: 60px;
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap:30px;
+            position: relative;
+            .navigation{
+                &__list{
+                    display: flex;
+                    flex-direction: column;
+                    gap: 16px;
+                }
+                &__item{
+                    color: #fff;
+                    font-family:'SourceSans3-Regular';
+                    font-weight: bold;
+                    a{
+                        font-family:'SourceSans3-Regular';
+                        font-weight: normal;
+                        font-size: fn.remConvert(16);
+                        color: #ADB3BF;
+                    }
+                }
+            }
+            &::after{
+                content: "";
+                position: absolute;
+                display: block;
+                width: 100%;
+                height: 2px;
+                background: linear-gradient(to right, rgb(153, 148, 148) 0%, rgba(153, 148, 148, 0) 100%);
+                bottom: -30px;
+            }
+        }
+        &__bottom-flex{
+            display: flex;
+            justify-content: space-between;
+            margin-top: 50px;
+            a{
+                font-family: 'SourceSans3-Regular';
+                font-weight: normal;
+                color: #fff;
+            }
+            .footer__link{
+                display: flex;
+                gap: 20px;
+                align-items: center;
+            }
+            .tod{
+                display: flex;
+                flex-direction: row-reverse;
+                gap:15px;
+                align-items: center;
+                &::after{
+                    content: "";
+                    display: block;
+                    width: 6px;
+                    height: 6px;
+                    background: #a7a3a3;
+                    border-radius: 50px;
+                }
+            }
+        }
+        &__localisation{
+            color: #fff;
+            font-family: 'SourceSans3-Regular';
+            font-weight: normal;
+            display: flex;
+            gap: 30px;
+            select{
+                border: 1px solid rgb(204, 196, 196);
+                padding: 6px 14px;
+                border-radius: 4px;
+            }
+        }
+        @media(max-width:900px){
+            .comunity{
+                display: none;
+            }
+            .footer{
+                &__top{
+                    flex-direction: column;
+                }
+                &__center{
+                    grid-template-columns: repeat(3, 1fr);
+                }
+                &__link{
+                    flex-direction: column;
+                }
+                &__localisation{
+                    display: none;
+                }
+            }
+        }
+        @media(max-width:600px){
+
+            .footer{
+                &__center{
+                    grid-template-columns: repeat(2, 1fr);
+                }
+
+            }
+        }
+    }

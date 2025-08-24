@@ -1,0 +1,87 @@
+@use './function' as fn;    
+    .download{
+        &__flex{
+            display: flex;
+            gap: 61px;
+            align-items: center;
+        }
+        &__text{
+            max-width: 800px;
+        }
+        &__discription{
+            margin-top: 30px;
+        }
+        &__button{
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #fff;
+            font-family: 'SourceSans3-Regular';
+            font-weight:normal;
+            margin-top: 80px;
+            gap: 20px;
+            button{
+            .button-inner-flex{
+                display: flex;
+                align-items: center;
+                gap: 10px;
+            }
+               position: relative;
+                padding: 12px 24px;
+                background: transparent;
+                border: none;
+                color: #333;
+                font-family: sans-serif;
+                cursor: pointer;
+                &::before{
+                    content: '';
+                    position: absolute;
+                    top: 0;
+                    left: 0;
+                    right: 0;
+                    bottom: 0;
+                    border-radius: 4px;
+                    padding: 2px; /* Толщина обводки */
+                    background: linear-gradient(
+                        to right,
+                        transparent 0%,
+                        #808080 15%,
+                        #808080 85%,
+                        transparent 100%
+                    );
+                    -webkit-mask: 
+                        linear-gradient(#fff 0 0) content-box, 
+                        linear-gradient(#fff 0 0);
+                    -webkit-mask-composite: xor;
+                    mask-composite: exclude;
+                }
+            }
+        }
+        @media(max-width:1100px){
+            .download{
+                &__flex{
+                    text-align: center;
+                    flex-direction: column;
+                }
+                &__button{
+                    flex-direction: column;
+                    button{
+                        .button-inner-flex{
+                            width: 120px;
+                            margin: 0 auto;
+                        }
+                        background: #fff;
+                        border-radius: 4px;
+                        &::before{
+                            display: none;
+                        }
+                        width: 100%;
+                        text-align: center;
+                    }
+                    .qr{
+                        display: none;
+                    }
+                }
+            }
+        }
+    }

@@ -1,0 +1,114 @@
+@use './function' as fn;
+    
+    .choose{
+        .add-arrow__text{
+            min-width: 74px;
+        }
+        &__image{
+            max-width: 780px;
+            width: 100%;
+            min-width: 550px;
+        }
+        &__top{
+            margin-bottom: 60px;
+            &::after{
+                content: "";
+                display: block;
+                width: 100%;
+                height: 2px;
+                background: linear-gradient(to right, rgb(153, 148, 148) 0%, rgba(153, 148, 148, 0) 100%);
+                margin-top: 60px;
+            }
+        }
+        &__item{
+           &::after{
+            content: "";
+            display: block;
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(to right, rgb(153, 148, 148) 0%, rgba(153, 148, 148, 0) 100%);
+            margin-top: 40px;
+            margin-bottom: 40px;
+           }   
+        }
+        &__top{
+            text-align: center;
+        }
+        &__list{
+            flex-direction: column;
+        }
+        &__flex{
+            display: flex;
+            align-items: center;
+        }
+        &__block{
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            position: relative;
+        }
+        &__number{
+            font-family: 'SourceSans3-Regular';
+            font-size: fn.remConvert(58);
+            font-weight: normal;
+            color: #272A34;
+        }
+        &__text-title{
+            font-family: 'SourceSans3-Regular';
+            font-size: fn.remConvert(24);
+            color:#FFFFFF;
+        }
+        &__text-subtitle{
+            font-family: 'SourceSans3-Regular';
+            font-size: fn.remConvert(16);
+            color: #d2cbcb;
+            margin-top: 12px;
+        }
+        &__text{
+            max-width: 435px;
+        }
+
+    }
+    @media(max-width:1200px){
+        .choose{
+            &__flex{
+                flex-direction: column-reverse;
+            }
+            &__list{
+                flex-direction: row;
+            }
+
+            &__block{
+            flex-direction: column;
+            text-align: center;
+            }
+            &__button{
+                background: #1B70F1;
+                padding: 10px 121px;
+                border-radius: 4px;
+            }
+            &__item{
+                &::after{
+                    width: 0px;
+                    }
+            }
+        .swiper {
+        width: 100%;
+        height: 100%;
+        }
+
+        .swiper-slide {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        }
+
+        .swiper-slide img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        }
+        }
+
+    }

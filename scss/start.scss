@@ -1,0 +1,92 @@
+@use './function' as fn;
+    .start{
+        background: #1E1F25;
+        &__top{
+            display: flex;
+            flex-direction: column;
+            text-align: center;
+            &::after{
+                content: "";
+                display: block;
+                width: 100%;
+                height: 1px;
+                background: #3a3939;
+            }
+        }
+        &__disript{
+            max-width: 1050px;
+            margin:30px auto;
+        }
+        .steps{
+            &__list{
+                display: grid;
+                grid-template-columns: repeat(4, 1fr);
+                gap: 30px;
+                padding-top: 60px;
+            }
+            &__item{
+                max-width: 370px;
+            }
+            &__icon{
+                width: 70px;
+                padding-top:60px;
+                margin: 0 auto;
+            }
+            &__block{
+                background: #272A34;
+                padding: 30px;
+            }
+            &__title{
+                font-family: 'SourceSans3-Regular';
+                color: #fff;
+                font-size:fn.remConvert(24);
+                text-align: center;
+                padding-top: 40px;
+            }
+            &__subtitle{
+                font-family: 'SourceSans3-Regular';
+                font-size: fn.remConvert(16);
+                color:#ADB3BF;
+                text-align: center;
+                padding-top: 20px;
+                padding-bottom: 40px;
+            }
+            &__button{
+                padding: 12px;
+                text-align: center;
+            }
+        }
+    }
+    @media (max-width:1253px) {
+        .start{
+
+            .steps{
+                &__list{
+                    grid-template-columns: repeat(2,1fr) ;
+                    margin: 0 auto ;
+                    max-width: 1000px;
+                }
+                &__item{
+                    margin: 0 auto ;
+
+                }
+            }
+        }
+    }
+    @media (max-width:700px) {
+        .start{
+            
+            .start__title{
+                font-size: fn.remConvert(30);
+            }
+            .steps{
+                &__list{
+                    grid-template-columns: repeat(1,1fr) ;
+                    margin: 0 auto ;
+                }
+                &__item{
+                    margin: 0 auto;
+                }
+            }
+        }
+    }

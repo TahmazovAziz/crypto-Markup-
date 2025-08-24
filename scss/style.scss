@@ -1,0 +1,68 @@
+@use './reset';
+@use './fonts';
+@use './header.scss';
+@use './hero.scss';
+@use './trends.scss';
+@use './start';
+@use './choose.scss';
+@use './traders.scss';
+@use './download.scss';
+@use './freq.scss';
+@use './footer.scss';
+@use './animate.scss';
+@use './function' as fn;
+
+.wrapper{
+    background-color: #131517;
+    [class*='__container']{
+        max-width: 1600px;
+        padding:60px;
+        margin: 0 auto;    
+    }
+
+
+        .swiper-pagination-bullet-active{
+            width: 40px !important;
+            border-radius: 0px;
+            background: #fff;
+        }
+        .swiper-pagination-bullet{
+            width: 30px;
+            height: 4px;
+            border-radius: 0px;
+        }
+    .section-title{
+        font-family: 'SourceSans3-Bold';
+        font-weight: bold;
+        font-size: fn.remConvert(58);
+        color: #fff;
+    }
+    .section-discription{
+        font-family: 'SourceSans3-Regular';
+        font-size: fn.remConvert(18);
+        color: #ADB3BF;
+    }
+    .add-arrow{
+        display: inline-flex;
+        align-items: center;
+        &__text{
+            font-family: 'SourceSans3-Regular';
+            font-size:fn.remConvert(16) ;
+            color: #fff;
+        }
+        &__arrow{
+            display: block;
+            width: 20px;
+            height: 17px;
+            background: url("../img/Arrow.svg");
+        }
+    }
+}
+@media(max-width:700px){
+    .wrapper{
+        .section-title{
+            font-size: fn.remConvert(38);
+        }
+
+    }
+}

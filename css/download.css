@@ -1,0 +1,95 @@
+@charset "UTF-8";
+.download__flex {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  gap: 61px;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+}
+.download__text {
+  max-width: 800px;
+}
+.download__discription {
+  margin-top: 30px;
+}
+.download__button {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  gap: 10px;
+  color: #fff;
+  font-family: "SourceSans3-Regular";
+  font-weight: normal;
+  margin-top: 80px;
+  gap: 20px;
+}
+.download__button button {
+  position: relative;
+  padding: 12px 24px;
+  background: transparent;
+  border: none;
+  color: #333;
+  font-family: sans-serif;
+  cursor: pointer;
+}
+.download__button button .button-inner-flex {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  gap: 10px;
+}
+.download__button button::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: 4px;
+  padding: 2px; /* Толщина обводки */
+  background: -webkit-gradient(linear, left top, right top, from(transparent), color-stop(15%, #808080), color-stop(85%, #808080), to(transparent));
+  background: linear-gradient(to right, transparent 0%, #808080 15%, #808080 85%, transparent 100%);
+  -webkit-mask: -webkit-gradient(linear, left top, left bottom, color-stop(0, #fff)) content-box, -webkit-gradient(linear, left top, left bottom, color-stop(0, #fff));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+@media (max-width: 1100px) {
+  .download .download__flex {
+    text-align: center;
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+        -ms-flex-direction: column;
+            flex-direction: column;
+  }
+  .download .download__button {
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+        -ms-flex-direction: column;
+            flex-direction: column;
+  }
+  .download .download__button button {
+    background: #fff;
+    border-radius: 4px;
+    width: 100%;
+    text-align: center;
+  }
+  .download .download__button button .button-inner-flex {
+    width: 120px;
+    margin: 0 auto;
+  }
+  .download .download__button button::before {
+    display: none;
+  }
+  .download .download__button .qr {
+    display: none;
+  }
+}
